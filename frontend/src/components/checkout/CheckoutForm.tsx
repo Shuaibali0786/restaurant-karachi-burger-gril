@@ -376,6 +376,9 @@ export function CheckoutForm({ areas, items, lines, onPlaced, onSubmittingChange
               aside={comingSoon}
             />
           ))}
+          <p className="text-sm text-ink-600">
+            Portfolio demo: no card details are collected and no money is ever charged.
+          </p>
         </fieldset>
       </FormSection>
     </form>

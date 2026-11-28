@@ -8,7 +8,7 @@ export const site: SiteInfo = {
   name: "Karachi Burger & Grill",
   tagline: "Karachi ka asli zaiqa",
   announcement: "Free delivery on orders over Rs 1,500 · Open daily 12 noon – 3 AM",
-  demoNotice: "Portfolio demo — orders are not actually delivered.",
+  demoNotice: "Portfolio demo, not a real restaurant. No payments are taken.",
   address: "Burns Road, Saddar, Karachi",
   hours: "Open daily 12 noon – 3 AM",
   email: "hello@karachiburgergrill.pk",

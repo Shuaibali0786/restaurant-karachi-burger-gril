@@ -3,7 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
@@ -14,7 +14,10 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str
-    database_url_direct: str | None = None
+    # Neon's Vercel integration names the direct (unpooled) string DATABASE_URL_UNPOOLED.
+    database_url_direct: str | None = Field(
+        default=None, validation_alias=AliasChoices("database_url_direct", "database_url_unpooled")
+    )
     test_database_url: str | None = None
 
     # Auth

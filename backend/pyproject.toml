@@ -50,3 +50,11 @@ markers = [
     "unit: no database needed",
     "integration: needs TEST_DATABASE_URL",
 ]
+
+# Vercel: the FastAPI app runs as one Python function (Singapore, see vercel.json).
+# Production and preview builds apply migrations and seed the menu first (scripts/vercel_build.py).
+[tool.vercel]
+entrypoint = "app.asgi:app"
+
+[tool.vercel.scripts]
+build = "python scripts/vercel_build.py"
