@@ -69,7 +69,10 @@ export function MenuGrid({ items, categories, cards, grouped, summary, onClear }
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="font-bold text-ink-900" aria-live="polite">
           {items.length} {items.length === 1 ? "item" : "items"}
-          {summary && <span className="font-medium text-ink-600"> for {summary}</span>}
+          {summary && (
+            // "5 items for “zinger” in Burgers", but "5 items in Burgers" when there is no search word.
+            <span className="font-medium text-ink-600">{summary.startsWith("“") ? " for " : " "}{summary}</span>
+          )}
         </p>
         {onClear && (
           <button type="button" onClick={onClear} className="min-h-11 font-bold text-ember-700 underline-offset-4 hover:underline">
